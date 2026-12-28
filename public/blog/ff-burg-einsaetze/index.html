@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FF Burg · Einsatzatlas</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="assets/three.min.js"></script><script defer src="assets/fehmarn.js"></script><script defer src="assets/reports.js"></script>
+<script defer src="map.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="brand" href="#overview"><svg width="36" height="40" viewBox="0 0 36 40" fill="#ff592f"><path d="M19 1C23 14 1 15 5 29c2 6 7 9 13 9-9-6 2-12 2-19 4 7 11 11 2 19 14-3 16-18 8-26 0 4-1 5-3 7C29 11 24 4 19 1Z"/></svg>FF Burg</a>
+ <nav><a href="#overview" data-i="grid">Übersicht</a><a href="#patterns" data-i="chart">Muster</a><a href="#reports" data-i="list">Berichte</a></nav>
+ <div class="tools"><button id="about" data-i="info" aria-label="Über die Daten" title="Über die Daten"></button><button id="export" data-i="download">CSV exportieren</button></div>
+</div></header>
+<main class="wrap">
+ <div class="intro"><div><h1 id="heading">Einsatzübersicht</h1><div class="meta"><span data-i="pin">Fehmarn, Deutschland</span><i></i><span id="dates"></span></div></div>
+ <div class="filters"><label class="control" data-i="calendar"><select id="year" aria-label="Jahr"></select></label><label class="control" data-i="layers"><select id="group" aria-label="Einsatztyp"></select></label><button data-i="sliders" id="more">Filter</button></div></div>
+ <div id="chips"></div>
+ <div id="stats"></div><div id="empty" hidden>Keine passenden Berichte. <button class="reset">Filter zurücksetzen</button></div>
+ <section id="overview">
+  <div class="primary">
+   <article id="mapCard">
+    <div class="top"><h2 data-i="map">Einsatzkarte</h2><div class="actions"><label class="control"><select id="layer" aria-label="Kartenebene"><option value="place">Einsätze</option><option value="orgs">Standorte</option></select></label><div class="switch"><button id="flat">2D</button><button class="on" id="tilt">3D</button></div></div></div>
+    <canvas id="map" aria-label="Ziehen, um die Insel in 3D zu drehen oder in 2D zu verschieben. Markierung auswählen, um zu filtern. Orte sind auch unter Filter verfügbar."></canvas>
+    <div class="mapTools"><button data-i="expand" id="expand" aria-label="Karte vergrößern/verkleinern" title="Karte vergrößern"></button><button id="plus" aria-label="Hineinzoomen">+</button><button id="minus" aria-label="Herauszoomen">−</button><button id="home" data-i="target" title="Ansicht zurücksetzen" aria-label="Kartenansicht zurücksetzen"></button></div>
+    <div class="mapKey"><span>Weniger</span><b></b>Mehr</div><div class="credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> · OpenFreeMap</div>
+    <button id="coverage" data-i="info"></button>
+   </article>
+   <article class="mix"><div class="top"><h2 data-i="pie">Einsatztypen</h2><button class="bare" id="mixInfo" data-i="info" aria-label="Über Kategorien"></button></div><div id="donut"></div><div id="legend"></div></article>
+  </div>
+  <div class="primary lower">
+   <article><div class="top"><h2 data-i="wave">Einsatzverlauf</h2><div class="actions"><button class="bare" id="play" aria-label="Verlauf abspielen" title="Verlauf abspielen" data-i="play"></button><div class="switch"><button class="on" id="annual">Jährlich</button><button id="monthly">Monatlich</button></div></div></div><div id="timeline"></div><p id="timeNote"></p></article>
+   <article class="facts"><div class="top"><h2 data-i="spark">Schon gewusst?</h2><div class="actions"><button class="bare" id="back" data-i="left" aria-label="Vorheriger Fakt"></button><button class="bare" id="next" data-i="right" aria-label="Nächster Fakt"></button></div></div><div id="fact"></div></article>
+  </div>
+ </section>
+ <section id="patterns" hidden><article><div class="top"><h2 data-i="grid">Wann der Melder geht</h2><small>Lokale Alarmierungszeit</small></div><div id="heat"></div><p id="peak"></p></article><div class="pairs" id="analysis"></div></section>
+ <section id="reports" hidden><article><div class="top"><h2 id="count"></h2><input type="search" id="query" placeholder="Berichte durchsuchen…" aria-label="Berichte durchsuchen"></div><div class="scroll"><table><thead id="columns"></thead><tbody id="rows"></tbody></table></div><div class="pager"><button id="prev">Zurück</button><span id="page"></span><button id="forward">Weiter</button></div></article></section>
+ <footer><a href="../../index.html">← timhuebener.com</a><a href="https://www.ff-burg.de/index.php/einsaetze/einsatzberichte.html" target="_blank">Freiwillige Feuerwehr Burg auf Fehmarn ↗</a><span>Öffentliches Einsatzarchiv · Stand 28. Dez. 2026</span></footer>
+</main>
+<dialog id="modal"><div class="top"><h2 id="modalTitle"></h2><button class="bare" id="close" aria-label="Schließen" data-i="x"></button></div><div id="content"></div></dialog>
+<div id="tip" hidden></div>
+</body></html>

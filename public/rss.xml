@@ -5,8 +5,16 @@
         <link>https://www.timhuebener.com</link>
         <description>the most infrequent blog on the web</description>
         <language>en-us</language>
-        <lastBuildDate>Tue, 22 Apr 2025 12:00:00 GMT</lastBuildDate>
-        <atom:link href="https://www.timhuebener.com/rss.xml" rel="self" type="application/rss+xml" />
+        <lastBuildDate>Mon, 28 Dec 2026 21:00:00 GMT</lastBuildDate>
+        <atom:link href="https://timhuebener.com/rss.xml" rel="self" type="application/rss+xml" />
+
+        <item>
+            <title>FF Burg Einsatzatlas</title>
+            <link>https://timhuebener.com/blog/ff-burg-einsaetze/index.html</link>
+            <pubDate>Mon, 28 Dec 2026 21:00:00 GMT</pubDate>
+            <guid>https://timhuebener.com/blog/ff-burg-einsaetze/index.html</guid>
+            <description><![CDATA[Interaktive 3D-Visualisierung und Auswertung aller 1.559 öffentlichen Einsatzberichte der Freiwilligen Feuerwehr Burg auf Fehmarn (2015–2026).]]></description>
+        </item>
 
         <!-- Item 1 -->
         <item>
