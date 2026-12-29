@@ -631,11 +631,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="kicker anim" style="--d:0ms">Fehmarn · Jahresrückblick</div>
         <h1 class="title anim" style="--d:100ms;font-size:clamp(42px,11vw,56px)">Dein 2026<br>in Blaulicht.</h1>
         <p class="lead anim" style="--d:220ms">Alle öffentlichen Einsatzberichte der Freiwilligen Feuerwehr Burg auf Fehmarn — kompakt, laut und im Wrapped-Look.</p>
-        <button class="cta anim" id="startBtn" style="--d:340ms">
-          Rückblick starten
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        </button>
-        <p class="note anim" style="--d:440ms">Basis: ${total} Berichte (${fmtDate(firstReport.date)} – ${fmtDate(lastReport.date)} 2026)</p>
+        <p class="note anim" style="--d:340ms">Basis: ${total} Berichte (${fmtDate(firstReport.date)} – ${fmtDate(lastReport.date)} 2026)</p>
       `
     },
 
@@ -1030,13 +1026,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Wire controls
-  document.getElementById('startBtn')?.addEventListener('click', e => {
-    e.stopPropagation();
-    paused = false;
-    renderPauseIcon();
-    go(1);
-  });
-
   pauseBtn.addEventListener('click', e => { e.stopPropagation(); togglePause(); });
   prevBtn.addEventListener('click', () => go(idx - 1));
   nextBtn.addEventListener('click', () => go(idx + 1));
