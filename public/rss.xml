@@ -16,15 +16,6 @@
             <description><![CDATA[Interaktive 3D-Visualisierung und Auswertung aller 1.559 öffentlichen Einsatzberichte der Freiwilligen Feuerwehr Burg auf Fehmarn (2015–2026).]]></description>
         </item>
 
-        <!-- Item 1 -->
-        <item>
-            <title>Init</title>
-            <link>https://timhuebener.com/blog/init.html</link>
-            <pubDate>Tue, 22 Apr 2025 10:00:00 GMT</pubDate>
-            <guid>https://timhuebener.com/blog/init.html</guid>
-            <description><![CDATA[My hello world post for testing.]]></description>
-        </item>
-
         <!-- Add more items as needed -->
     </channel>
 </rss>
