@@ -470,6 +470,7 @@ button,a{font:inherit;color:inherit;text-decoration:none}
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
+  try { localStorage.setItem('ff-burg-wrapped-2026-seen', '1'); } catch {}
   if (typeof dataset === 'undefined') {
     document.getElementById('slides').innerHTML =
       '<div class="slide active t-dark"><h1 class="title">Daten fehlen</h1><p class="lead">assets/reports.js konnte nicht geladen werden.</p></div>';
@@ -898,7 +899,11 @@ document.addEventListener('DOMContentLoaded', () => {
           <button class="cta ghost sm" id="replayBtn">Nochmal</button>
           <a class="cta ghost sm" href="index.html#overview">Einsatzatlas →</a>
         </div>
-        <p class="note anim" style="--d:260ms;text-align:center;margin-top:12px">Stand 28. Dez. 2026 · Quelle: ff-burg.de</p>
+        <div class="anim" style="--d:240ms;text-align:center;margin-top:16px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)">
+          <strong style="display:block;font-size:14px;font-weight:850;margin-bottom:3px">Danke für euren Einsatz 2026.</strong>
+          <span style="display:block;font-size:12px;line-height:1.45;color:rgba(255,255,255,.78)">Ein großes Dankeschön an alle Ehrenamtlichen der FF Burg — zu jeder Tages- und Nachtzeit für Fehmarn da.</span>
+        </div>
+        <p class="note anim" style="--d:300ms;text-align:center;margin-top:10px">Stand 28. Dez. 2026 · Quelle: ff-burg.de</p>
       `
     }
   ];
