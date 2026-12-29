@@ -894,15 +894,10 @@ document.addEventListener('DOMContentLoaded', () => {
             <span>+${yoyDiff.toFixed(1).replace('.', ',')}% vs. 2025</span>
           </div>
         </div>
-        <div class="action-row anim" style="--d:180ms">
-          <button class="cta sm full" id="copyBtn">Zusammenfassung kopieren</button>
-          <button class="cta ghost sm" id="replayBtn">Nochmal</button>
-          <a class="cta ghost sm" href="index.html#overview">Einsatzatlas →</a>
+        <div class="anim" style="--d:200ms;text-align:center;margin-top:26px">
+          <strong style="display:block;font-size:21px;font-weight:850;letter-spacing:-.02em">Danke für euren Einsatz</strong>
         </div>
-        <div class="anim" style="--d:240ms;text-align:center;margin-top:18px">
-          <strong style="display:block;font-size:19px;font-weight:850;letter-spacing:-.02em">Danke für euren Einsatz</strong>
-        </div>
-        <p class="note anim" style="--d:300ms;text-align:center;margin-top:10px">Stand 28. Dez. 2026 · Quelle: ff-burg.de</p>
+        <p class="note anim" style="--d:260ms;text-align:center;margin-top:12px">Stand 28. Dez. 2026 · Quelle: ff-burg.de</p>
       `
     }
   ];
@@ -974,7 +969,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function go(nextIdx) {
     if (nextIdx < 0) nextIdx = 0;
-    if (nextIdx >= slidesData.length) { paused = true; renderPauseIcon(); clearTimer(); return; }
+    if (nextIdx >= slidesData.length) {
+      clearTimer();
+      location.href = 'index.html#overview';
+      return;
+    }
     idx = nextIdx;
     clearTimer();
 
@@ -1002,8 +1001,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     prevBtn.disabled = idx === 0;
-    nextBtn.disabled = idx === slidesData.length - 1;
-    hintEl.style.opacity = idx === slidesData.length - 1 ? '0' : '1';
+    nextBtn.disabled = false;
+    nextBtn.setAttribute('aria-label', idx === slidesData.length - 1 ? 'Zum Einsatzatlas' : 'Nächste Folie');
+    hintEl.textContent = idx === slidesData.length - 1 ? 'Weiter tippen für den Einsatzatlas' : 'Tippen oder Pfeiltasten · Leertaste für Pause';
+    hintEl.style.opacity = '1';
     deckEl.classList.toggle('paused', paused);
     scheduleAdvance(slidesData[idx].dur);
   }
@@ -1034,34 +1035,6 @@ document.addEventListener('DOMContentLoaded', () => {
     paused = false;
     renderPauseIcon();
     go(1);
-  });
-  document.getElementById('replayBtn')?.addEventListener('click', e => {
-    e.stopPropagation();
-    paused = false;
-    renderPauseIcon();
-    go(0);
-  });
-  document.getElementById('copyBtn')?.addEventListener('click', async e => {
-    e.stopPropagation();
-    const summary = [
-      `FF Burg · Wrapped 2026`,
-      `• ${total} Einsätze (+${yoyDiff.toFixed(1).replace('.', ',')}% vs. 2025 — Allzeitrekord)`,
-      `• ${fmt(totalHours)} Einsatzstunden (Ø ${Math.round(avgMin)} Min.)`,
-      `• ${fmt(Math.round(totalPersonHours))} Personenstunden (Ø ${fmt(avgCrew)} Kräfte / Einsatz)`,
-      `• Top-Typ: ${topCats[0][0]} (${topCats[0][1]}), davon ${falseAlarms.length} BMA-Fehlalarme`,
-      `• Peak-Monat: ${MONTHS[peakMonthIdx]} (${maxMonthCount} Einsätze)`,
-      `• Nachtschicht (00–05:59): ${nightCount} Einsätze`,
-      `• Top-Fahrzeug: ${topVehicles[0].name} (${topVehicles[0].count}×)`,
-      `• Quelle: ff-burg.de (Stand 28. Dez. 2026)`
-    ].join('\n');
-    try {
-      await navigator.clipboard.writeText(summary);
-      toastEl.textContent = 'Zusammenfassung kopiert';
-    } catch {
-      toastEl.textContent = 'Kopieren nicht möglich';
-    }
-    toastEl.classList.add('show');
-    setTimeout(() => toastEl.classList.remove('show'), 2200);
   });
 
   pauseBtn.addEventListener('click', e => { e.stopPropagation(); togglePause(); });
